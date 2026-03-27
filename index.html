@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Валерьянк ✨ Крутая няшка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 64 падающих сердца -->
+    <div class="background-hearts">
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+        <div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div><div class="heart">❤</div>
+    </div>
+
+    <div class="stars"></div>
+
+    <header>
+        <div class="header-content">
+            <span class="side-text">✨ U SO CUUUTE ✨</span>
+            <img src="dc_logo.png" alt="DC" class="dc-logo">
+            <span class="side-text">💗 I LOVE U :3 💗</span>
+        </div>
+    </header>
+
+    <main class="centered-layout">
+        <div class="profile-card">
+            <div class="pentagram-wrapper">
+                <img src="pentagram.png" class="pentagram" alt="Pentagram">
+            </div>
+            <h1 class="username">Валерьянк</h1>
+            <div class="coder-info">✨ Крутая няшка ✨</div>
+            <button class="wanna-talk" onclick="window.location.href='https://t.me/KuziaMew'">💬 Wanna talk?</button>
+        </div>
+    </main>
+
+    <div class="telegram-container">
+        <div class="qr-wrapper">
+            <img src="tg_qr.png" alt="Telegram QR" class="tg-qr">
+        </div>
+        <div class="telegram-username">@KuziaMew</div>
+    </div>
+
+    <script>
+        (function() {
+            const logos = document.querySelectorAll('.dc-logo, .pentagram, .tg-qr');
+            logos.forEach(img => {
+                img.addEventListener('error', function() {
+                    if(this.classList.contains('dc-logo')) {
+                        this.alt = '✨';
+                        this.style.width = '70px';
+                        this.style.height = 'auto';
+                        this.style.filter = 'drop-shadow(0 0 8px #ffb7c5)';
+                        this.style.opacity = '0.9';
+                    }
+                    else if(this.classList.contains('pentagram')) {
+                        this.alt = '⭐';
+                        this.style.width = '110px';
+                    }
+                    else if(this.classList.contains('tg-qr')) {
+                        this.alt = '📱';
+                        this.style.width = '110px';
+                        this.style.borderRadius = '20px';
+                        this.style.background = '#ffc0cb';
+                        this.style.padding = '8px';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+/* ----- АНИМАЦИИ ----- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fall {
+    0% {
+        top: -10%;
+        opacity: 0;
+        transform: rotate(0deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        top: 110%;
+        opacity: 0;
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ----- ГЛОБАЛЬНЫЙ СТИЛЬ ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #ffb7c5 0%, #ff9eb0 100%);
+    color: #fff;
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    animation: fadeIn 2.2s ease-out forwards;
+    position: relative;
+}
+
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://s3-us-west-2.amazonaws.com/s.cdpn.io/123163/stars.png') repeat;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ---------- ШАПКА ---------- */
+header {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 200, 210, 0.3);
+    box-shadow: 0 0 18px rgba(0,0,0,0.2);
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+.side-text {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #ffc0cb;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-shadow: 0 0 5px rgba(255, 192, 203, 0.5);
+}
+
+.dc-logo {
+    height: 70px;
+    filter: drop-shadow(0 0 12px rgba(255, 200, 210, 0.7));
+    transition: 0.4s ease;
+}
+
+.dc-logo:hover {
+    transform: scale(1.08) rotate(3deg);
+    filter: drop-shadow(0 0 20px #ffb7c5);
+}
+
+/* ----- ЛЕТЯЩИЕ СЕРДЦА (64 шт) ----- */
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 26px;
+    background: linear-gradient(145deg, #ffe0e7, #ffa5bb, #ff5e7e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 110, 130, 0.8));
+    animation: fall 14s linear infinite;
+    opacity: 0;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.heart:nth-child(8n) { left: 5%; animation-delay: 0s; }
+.heart:nth-child(8n+1) { left: 18%; animation-delay: 2s; }
+.heart:nth-child(8n+2) { left: 32%; animation-delay: 4s; }
+.heart:nth-child(8n+3) { left: 45%; animation-delay: 6s; }
+.heart:nth-child(8n+4) { left: 58%; animation-delay: 8s; }
+.heart:nth-child(8n+5) { left: 72%; animation-delay: 10s; }
+.heart:nth-child(8n+6) { left: 85%; animation-delay: 12s; }
+.heart:nth-child(8n+7) { left: 95%; animation-delay: 1s; }
+
+/* ----- ЦЕНТРАЛЬНАЯ КАРТОЧКА ----- */
+.centered-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    position: relative;
+    z-index: 10;
+    padding: 100px 20px 160px 20px;
+}
+
+.profile-card {
+    background: rgba(12, 8, 10, 0.88);
+    backdrop-filter: blur(18px);
+    width: 540px;
+    max-width: 90%;
+    padding: 55px 40px;
+    border-radius: 56px;
+    text-align: center;
+    border: 1px solid rgba(255, 180, 200, 0.5);
+    box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 160, 180, 0.8);
+}
+
+.pentagram {
+    width: 130px;
+    animation: spin 28s linear infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 210, 220, 0.6));
+    transition: 0.3s;
+}
+
+.pentagram:hover {
+    filter: drop-shadow(0 0 28px #ffb7c5);
+    transform: scale(1.02);
+}
+
+.username {
+    font-size: 54px;
+    font-weight: 800;
+    margin: 30px 0 15px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff, #ffcfdf, #ffa5bb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(255, 120, 140, 0.6);
+    animation: float 3.8s ease-in-out infinite;
+}
+
+.coder-info {
+    font-size: 24px;
+    font-weight: 500;
+    color: #ffced9;
+    background: linear-gradient(120deg, #ffdfe5, #ffb0c0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 48px;
+    letter-spacing: 1px;
+    display: inline-block;
+    border-bottom: 1px dashed rgba(255, 180, 200, 0.6);
+    padding-bottom: 6px;
+}
+
+.wanna-talk {
+    background: transparent;
+    color: #ffdfe5;
+    border: 1.5px solid #ffb7c5;
+    padding: 14px 48px;
+    border-radius: 80px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(4px);
+    font-family: inherit;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.wanna-talk:hover {
+    background: #ffb7c5;
+    color: #2c0f18;
+    box-shadow: 0 0 28px #ffb7c5;
+    transform: scale(1.02);
+    border-color: #fff;
+}
+
+/* ----- БЛОК TELEGRAM ----- */
+.telegram-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 12, 18, 0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 48px;
+    padding: 14px 28px;
+    border: 1px solid rgba(255, 180, 200, 0.6);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    transition: 0.2s;
+    width: max-content;
+}
+
+.tg-qr {
+    width: 130px;
+    border-radius: 24px;
+    filter: brightness(1.05) drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    transition: 0.2s;
+    background: white;
+    padding: 5px;
+}
+
+.tg-qr:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+.telegram-username {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 14px;
+    background: linear-gradient(135deg, #ffecf0, #ffb0c3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 1px;
+    text-shadow: 0 0 4px rgba(255,140,160,0.5);
+}
+
+/* ----- АДАПТИВНОСТЬ ----- */
+@media (max-width: 650px) {
+    .username { font-size: 38px; }
+    .coder-info { font-size: 20px; }
+    .profile-card { padding: 40px 20px; }
+    .side-text { font-size: 12px; letter-spacing: 1.5px; }
+    .header-content { gap: 20px; }
+    .dc-logo { height: 50px; }
+    .telegram-username { font-size: 22px; }
+    .tg-qr { width: 100px; }
+    .telegram-container { padding: 12px 20px; bottom: 20px; }
+}
